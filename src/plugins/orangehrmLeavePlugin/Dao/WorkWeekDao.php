@@ -59,7 +59,7 @@ class WorkWeekDao extends BaseDao
         if ($isFullDay) {
             return ($workWeek->$getter() == WorkWeek::WORKWEEK_LENGTH_NON_WORKING_DAY);
         } else {
-            return ($workWeek->$getter() == WorkWeek::WORKWEEK_LENGTH_HALF_DAY);
+            return ($workWeek->$getter() == WorkWeek::WORKWEEK_LENGTH_NON_WORKING_DAY);
         }
     }
 }
