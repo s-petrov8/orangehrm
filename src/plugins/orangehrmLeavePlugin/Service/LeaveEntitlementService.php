@@ -114,7 +114,7 @@ class LeaveEntitlementService
         if (is_null($asAtDate)) {
             $asAtDate = $this->getDateTimeHelper()->getNow();
         }
-        // If end date is not defined, and leave period is forced, use end date of current leave period
+        // If the end date is not defined and the leave period is forced, use the end date of the current leave period
         // as the end date for leave balance calculation
         if (empty($date)) {
             $leavePeriodStatus = $this->getLeaveConfigService()->getLeavePeriodStatus();
