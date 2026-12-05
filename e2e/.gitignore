@@ -1,0 +1,36 @@
+# The fork's root .gitignore ignores .claude/ everywhere; the suite's agent setup is tracked.
+!/.claude/
+/.claude/projects/
+/.claude/worktrees/
+/.claude/skills/ai-native-workflow-workspace/
+/.claude/settings.local.json
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/json-report/
+/blob-report/
+/playwright/.cache/
+.auth/
+tests-cases/
+test-downloads/
+
+# Environment files (keep .env.example as template)
+/env/.env.*
+!/env/.env.example
+
+# macOS
+.DS_Store
+
+# Playwright CLI
+.playwright-cli/
+
+# A rendered install config holds credentials
+/infra/cli_install_config.yaml
+
+# Application logs collected in CI
+/app-logs/
+
+# Python bytecode (hook scripts)
+__pycache__/

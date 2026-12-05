@@ -1,0 +1,37 @@
+# Runs the failure analyser from s-petrov8/why-is-my-test-red, pinned to a release, on a
+# failed build of the suite.
+#
+# Secret ANTHROPIC_API_KEY: the key for the endpoint below.
+# Variables, all optional:
+#   ANALYSER_MODEL      model passed to --model, default sonnet
+#   ANALYSER_BASE_URL   Anthropic-compatible endpoint, default Anthropic's own
+#   ANALYSE_ON_FAILURE  'false' stops the automatic run after a failed build
+name: Analyse failure
+
+on:
+    workflow_run:
+        workflows: [OrangeHRM suite]
+        types: [completed]
+    workflow_dispatch:
+        inputs:
+            run_id:
+                description: Id of the suite run to analyse
+                required: true
+
+permissions: {}
+
+jobs:
+    analyse:
+        if: >-
+            github.event_name == 'workflow_dispatch' ||
+            (github.event.workflow_run.conclusion == 'failure' && vars.ANALYSE_ON_FAILURE != 'false')
+        permissions:
+            actions: read
+            contents: read
+        uses: s-petrov8/why-is-my-test-red/.github/workflows/analyse.yml@v0.1.0
+        with:
+            run_id: ${{ inputs.run_id || format('{0}', github.event.workflow_run.id) }}
+            model: ${{ vars.ANALYSER_MODEL }}
+            base_url: ${{ vars.ANALYSER_BASE_URL }}
+        secrets:
+            api_key: ${{ secrets.ANTHROPIC_API_KEY }}
