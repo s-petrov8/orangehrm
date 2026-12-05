@@ -20,15 +20,17 @@
 set -uo pipefail
 
 # Everything below (git diffs, file-existence checks, the enforcement engine)
-# assumes repo-root-relative paths. Running from a subdirectory would make the
-# diff paths unresolvable and the scan would false-pass as "no changed files".
-REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
-if [[ -z "$REPO_ROOT" ]]; then
+# works in suite-root-relative paths. The suite root, e2e/, is four levels above
+# this script; the diff uses --relative, so it holds only the suite's files, with
+# paths relative to it. Any other base would make the diff paths unresolvable and
+# the scan would false-pass as "no changed files".
+if ! git rev-parse --show-toplevel >/dev/null 2>&1; then
     echo "ERROR: not inside a git repository — cannot scan." >&2
     exit 2
 fi
 ORIG_PWD="$PWD"
-cd "$REPO_ROOT"
+SUITE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
+cd "$SUITE_ROOT"
 
 BASE=""
 FILES=""
@@ -65,7 +67,7 @@ else
     fi
     # lint-fixtures/ holds deliberate violations (proven by check:enforcement);
     # scanning them would report every forbidden fixture as a branch finding.
-    FILES="$(git diff "${BASE}...HEAD" --name-only --diff-filter=d -- . ':!lint-fixtures')"
+    FILES="$(git diff "${BASE}...HEAD" --relative --name-only --diff-filter=d -- . ':!lint-fixtures')"
 fi
 
 if [[ -z "${FILES// }" ]]; then
@@ -73,7 +75,7 @@ if [[ -z "${FILES// }" ]]; then
     exit 0
 fi
 
-ENFORCER="${REPO_ROOT}/.claude/scripts/enforce_constitution.py"
+ENFORCER="${SUITE_ROOT}/.claude/scripts/enforce_constitution.py"
 if [[ ! -f "$ENFORCER" ]]; then
     # Fallback: resolve relative to this script (.claude/skills/pr-reviewer/scripts/).
     SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

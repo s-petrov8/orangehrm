@@ -2,6 +2,8 @@
 
 Primary instruction document for AI coding agents working in this repository. Claude Code reads this via the root `CLAUDE.md → @AGENTS.md` import; AGENTS.md-aware tools (Cursor, Codex, others) discover it directly.
 
+**For work under `e2e/`, start the agent in `e2e/`, where its own `AGENTS.md`, skills and hook apply.** Started here, the suite's rules and its Constitution hook are not loaded; stop and ask to be restarted in `e2e/`.
+
 ## Session start (do this first, every new session)
 
 Before your first reply in a fresh session, run a quick skill-bridge check and greet the developer. Do this **once** at session start — don't repeat it on later turns. Run the check **silently first** — no "Welcome…" preamble before or alongside it — then emit the greeting exactly once, so the developer sees a single "👋 Welcome to OrangeHRM Starter".
@@ -45,7 +47,7 @@ PHP support is defined by the Composer projects themselves (for the main app, re
 - `src/test/phpunit/` — shared PHPUnit fixtures & helpers. Per-plugin tests live in `src/plugins/*/test/`.
 - `src/test/functional/` — Cypress E2E tests (separate `yarn` workspace).
 - `web/` — public document root (`index.php` bootstraps `src/lib/framework/Framework`).
-- `e2e/` — the Playwright suite (TypeScript) that CI runs against an OrangeHRM built from this repository, with its own rules and skills: work on it with the agent started in `e2e/`, following `e2e/AGENTS.md`, not this file. Its workflows are `.github/workflows/orangehrm-suite.yml` and `analyse-failure.yml`.
+- `e2e/` — the Playwright suite (TypeScript) that CI runs against an OrangeHRM built from this repository. See the note at the top of this file.
 
 ## Plugin architecture
 

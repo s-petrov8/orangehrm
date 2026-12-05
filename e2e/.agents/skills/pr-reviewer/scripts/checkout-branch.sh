@@ -15,7 +15,9 @@ BRANCH="${1:-}"
 [[ -n "$BRANCH" ]] || { echo "usage: $0 <branch> [base-name]" >&2; exit 2; }
 BASE_NAME="${2:-}"
 
-cd "$(git rev-parse --show-toplevel)"
+# The suite root, e2e/, four levels above this script. The dirty-tree check
+# still covers the whole repository.
+cd "$(dirname "${BASH_SOURCE[0]}")/../../../.."
 
 if [[ -n "$(git status --porcelain)" ]]; then
     echo "STOP: the working tree is dirty; commit or stash before the review." >&2

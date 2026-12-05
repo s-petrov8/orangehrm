@@ -11,12 +11,14 @@ set -uo pipefail
 
 BASE="${1:-}"
 [[ -n "$BASE" ]] || { echo "usage: $0 <base-ref>" >&2; exit 2; }
-cd "$(git rev-parse --show-toplevel)"
+# The suite root, e2e/, four levels above this script: npm, eslint and tsc run
+# there, and --relative limits the diff to the suite with paths relative to it.
+cd "$(dirname "${BASH_SOURCE[0]}")/../../../.."
 git rev-parse --verify --quiet "$BASE" >/dev/null || { echo "ERROR: cannot resolve '$BASE'." >&2; exit 2; }
 
 # lint-fixtures/ holds deliberate violations (proven by check:enforcement);
 # linting them here would report the violations as the branch's own.
-CHANGED="$(git diff "$BASE"...HEAD --name-only --diff-filter=d -- '*.ts' ':!lint-fixtures')"
+CHANGED="$(git diff "$BASE"...HEAD --relative --name-only --diff-filter=d -- '*.ts' ':!lint-fixtures')"
 if [[ -z "$CHANGED" ]]; then
     echo "no changed TypeScript files"
     exit 0

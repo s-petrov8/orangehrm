@@ -11,6 +11,7 @@ artifact_prefix: evidence-run-
 test_paths:
     - e2e/**
     - .github/workflows/orangehrm-suite.yml
+    - .github/workflows/analyse-failure.yml
     - .github/why-is-my-test-red.yml
 
 # The application logs in each artifact, with what each one holds.
