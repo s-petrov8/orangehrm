@@ -52,7 +52,7 @@ COMPOSE_PROJECT_NAME=ohrm-b docker compose -f infra/docker-compose.yml down -v
 
 ## The failure analyser
 
-The suite is plugged into [why-is-my-test-red](https://github.com/s-petrov8/why-is-my-test-red), pinned to `v0.1.0`:
+The suite is plugged into [why-is-my-test-red](https://github.com/s-petrov8/why-is-my-test-red), pinned to `v0.1.1`:
 
 - The suite's last step, the `upload-evidence` action, writes `why-is-my-test-red-build.json`, naming this repository as both the app and the test repo at the commit under test, and uploads it with the evidence.
 - `.github/workflows/analyse-failure.yml` calls the analyser's reusable workflow when a suite run fails, or by hand with a run id. It needs the `ANTHROPIC_API_KEY` secret; the variables `ANALYSER_MODEL`, `ANALYSER_BASE_URL` and `ANALYSE_ON_FAILURE` are optional.

@@ -138,7 +138,7 @@ jobs:
             # The app and the tests are the same commit of this repository.
             - name: Upload evidence
               if: ${{ !cancelled() }}
-              uses: s-petrov8/why-is-my-test-red/.github/actions/upload-evidence@v0.1.0
+              uses: s-petrov8/why-is-my-test-red/.github/actions/upload-evidence@v0.1.1
               with:
                   app-repo: ${{ github.server_url }}/${{ github.repository }}
                   app-ref: ${{ github.ref_name }}
