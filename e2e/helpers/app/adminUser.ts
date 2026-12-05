@@ -20,7 +20,7 @@ export type SignInAttempt = {
 
 /**
  * Edits a throwaway person's account, leaving its password as it is. Never use this
- * on `Admin`: any edit ends the session the whole suite shares.
+ * on `Admin`: every edit ends the session the whole suite shares.
  *
  * @param {ApiRequestFn} api - The API, signed in as an administrator.
  * @param {TempUser} user - The person whose account changes.

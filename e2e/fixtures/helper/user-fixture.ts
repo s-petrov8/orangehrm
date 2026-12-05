@@ -97,7 +97,7 @@ export const test = base.extend<UserFixtures>({
      *
      * This is the one way to reach the application as somebody other than the
      * admin the project's `storageState` holds. It replaces a fixture per
-     * (role x page): any number of users can be signed in, each gets every page
+     * (role x page): several users can be signed in, each gets every page
      * object bound to a context of their own, and several stay live at once so a
      * test can move between roles without logging anyone out.
      */
