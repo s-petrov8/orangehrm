@@ -66,7 +66,7 @@ class LeaveAssignmentService extends AbstractLeaveAllocationService
     }
 
     /**
-     * Saves Leave Request and Sends Notification
+     * Saves the leave request and sends a notification
      *
      * @param LeaveParameterObject $leaveAssignmentData
      * @return LeaveRequest|null True if leave request is saved else false
