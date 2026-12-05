@@ -30,7 +30,7 @@ if ! git rev-parse --show-toplevel >/dev/null 2>&1; then
 fi
 ORIG_PWD="$PWD"
 SUITE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
-cd "$SUITE_ROOT"
+cd "$SUITE_ROOT" || exit 2
 
 BASE=""
 FILES=""

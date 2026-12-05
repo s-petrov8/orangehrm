@@ -17,7 +17,7 @@ BASE_NAME="${2:-}"
 
 # The suite root, e2e/, four levels above this script. The dirty-tree check
 # still covers the whole repository.
-cd "$(dirname "${BASH_SOURCE[0]}")/../../../.."
+cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." || exit 2
 
 if [[ -n "$(git status --porcelain)" ]]; then
     echo "STOP: the working tree is dirty; commit or stash before the review." >&2

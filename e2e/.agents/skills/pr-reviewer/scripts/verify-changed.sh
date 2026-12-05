@@ -13,7 +13,7 @@ BASE="${1:-}"
 [[ -n "$BASE" ]] || { echo "usage: $0 <base-ref>" >&2; exit 2; }
 # The suite root, e2e/, four levels above this script: npm, eslint and tsc run
 # there, and --relative limits the diff to the suite with paths relative to it.
-cd "$(dirname "${BASH_SOURCE[0]}")/../../../.."
+cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." || exit 2
 git rev-parse --verify --quiet "$BASE" >/dev/null || { echo "ERROR: cannot resolve '$BASE'." >&2; exit 2; }
 
 # lint-fixtures/ holds deliberate violations (proven by check:enforcement);
