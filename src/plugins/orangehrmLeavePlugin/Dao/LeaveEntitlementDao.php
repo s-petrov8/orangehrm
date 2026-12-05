@@ -133,7 +133,7 @@ class LeaveEntitlementDao extends BaseDao
                 ->setParameter('leaveTypeDeleted', $entitlementSearchFilterParams->getLeaveTypeDeleted());
         }
 
-        // get predictable sorting
+        // Get a predictable sorting
         $q->addOrderBy('entitlement.id');
 
         return $this->getQueryBuilderWrapper($q);
