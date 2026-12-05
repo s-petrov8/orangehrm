@@ -32,7 +32,7 @@ export async function createWorkShift(
  *
  * @param {ApiRequestFn} api - The API, signed in as an administrator.
  * @param {number} id - The shift.
- * @returns {Promise<void>} Resolves once it is gone.
+ * @returns {Promise<void>} Resolves once the shift is gone.
  */
 export async function deleteWorkShift(
     api: ApiRequestFn,
