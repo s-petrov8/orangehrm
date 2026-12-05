@@ -358,7 +358,7 @@ class LeaveRequestDao extends BaseDao
                 ->setParameter('defaultStartTime', '00:00:00');
             $q->andWhere($orClauses);
         } else {
-            // first get all overlapping leave, disregarding time periods
+            // First get all overlapping leave, disregarding time periods
             $q->andWhere(
                 $q->expr()->andX(
                     $q->expr()->lte('l.date', ':leaveEndDate'),
