@@ -40,7 +40,7 @@ export const INVALID_LEAVE_REQUEST_VALUES = [
     {
         description: 'a timed duration ending before it starts',
         field: 'duration',
-        value: { type: 'specify_time', fromTime: '11:00', toTime: '09:00' },
+        value: { type: 'specify_time', fromTime: '09:00', toTime: '11:00' },
     },
     {
         description: 'an unknown partial option',
