@@ -45,6 +45,7 @@ PHP support is defined by the Composer projects themselves (for the main app, re
 - `src/test/phpunit/` — shared PHPUnit fixtures & helpers. Per-plugin tests live in `src/plugins/*/test/`.
 - `src/test/functional/` — Cypress E2E tests (separate `yarn` workspace).
 - `web/` — public document root (`index.php` bootstraps `src/lib/framework/Framework`).
+- `e2e/` — the Playwright suite (TypeScript) that CI runs against an OrangeHRM built from this repository, with its own rules and skills: work on it with the agent started in `e2e/`, following `e2e/AGENTS.md`, not this file. Its workflows are `.github/workflows/orangehrm-suite.yml` and `analyse-failure.yml`.
 
 ## Plugin architecture
 
