@@ -223,7 +223,7 @@ class LeaveOverlapAPI extends Endpoint implements CollectionEndpoint
 
         $overlapLeaves = [];
         $hasOverlapLeaves = $this->getLeaveApplicationService()->hasOverlapLeaves($leaveRequestParams);
-        if ($hasOverlapLeaves) {
+        if (!$hasOverlapLeaves) {
             $overlapLeaves = $this->getLeaveApplicationService()->getOverlapLeaves($leaveRequestParams);
         }
 
