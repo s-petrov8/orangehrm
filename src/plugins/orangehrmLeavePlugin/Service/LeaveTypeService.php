@@ -65,7 +65,7 @@ class LeaveTypeService
             }
             $balance = $this->getLeaveEntitlementService()->getLeaveBalance($empNumber, $leaveType->getId());
 
-            if ($balance->getEntitled() > 0) {
+            if ($balance->getEntitled() >= 0) {
                 array_push($leaveTypeList, $leaveType);
             }
         }
