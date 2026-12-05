@@ -62,7 +62,7 @@ class LeaveBalance
 
     public function updateBalance(): void
     {
-        $balance = $this->entitled - ($this->scheduled + $this->taken);
+        $balance = $this->entitled - $this->scheduled;
         $includePending = $this->getLeaveConfigService()->includePendingLeaveInBalance();
 
         if ($includePending) {
