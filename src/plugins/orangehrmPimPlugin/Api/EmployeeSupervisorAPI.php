@@ -394,7 +394,6 @@ class EmployeeSupervisorAPI extends Endpoint implements CrudEndpoint
         $employeeSupervisor = $this->getEmployeeReportingMethodService()
             ->getEmployeeReportingMethodDao()
             ->getEmployeeReportToByEmpNumbers($empNumber, $supervisorId);
-        $this->throwRecordNotFoundExceptionIfNotExist($employeeSupervisor, ReportTo::class);
         $reportingMethod = $this->getReportingMethodConfigurationService()->getReportingMethodById($reportingMethodId);
         $employeeSupervisor->setReportingMethod($reportingMethod);
         $this->getEmployeeReportingMethodService()->getEmployeeReportingMethodDao()->saveEmployeeReportTo($employeeSupervisor);
