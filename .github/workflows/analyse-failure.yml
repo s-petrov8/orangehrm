@@ -28,7 +28,7 @@ jobs:
         permissions:
             actions: read
             contents: read
-        uses: s-petrov8/why-is-my-test-red/.github/workflows/analyse.yml@v0.1.1
+        uses: s-petrov8/why-is-my-test-red/.github/workflows/analyse.yml@eval/ticket-09
         with:
             run_id: ${{ inputs.run_id || format('{0}', github.event.workflow_run.id) }}
             model: ${{ vars.ANALYSER_MODEL }}
