@@ -2,8 +2,8 @@
 # s-petrov8/why-is-my-test-red at its eval/ticket-09 branch on a past failed build of the suite.
 #
 # Dispatch input `model`: sonnet by default. A qwen model goes to ANALYSER_BASE_URL with the
-# secret ANTHROPIC_API_KEY; any other model goes to Anthropic's own endpoint with the secret
-# CLAUDE_API_KEY.
+# secret ANTHROPIC_API_KEY; any other model goes to Anthropic's own endpoint with the
+# subscription token in the secret CLAUDE_CODE_OAUTH_TOKEN.
 name: Analyse failure
 
 on:
@@ -34,4 +34,5 @@ jobs:
             model: ${{ inputs.model }}
             base_url: ${{ startsWith(inputs.model, 'qwen') && vars.ANALYSER_BASE_URL || '' }}
         secrets:
-            api_key: ${{ startsWith(inputs.model, 'qwen') && secrets.ANTHROPIC_API_KEY || secrets.CLAUDE_API_KEY }}
+            api_key: ${{ startsWith(inputs.model, 'qwen') && secrets.ANTHROPIC_API_KEY || '' }}
+            oauth_token: ${{ !startsWith(inputs.model, 'qwen') && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
