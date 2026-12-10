@@ -246,7 +246,7 @@ class UserDao extends BaseDao
 
         if (!is_null($userId)) {
             $q->andWhere(
-                'u.id != :userId'
+                'u.id = :userId'
             ); // we need to skip the current username on checking, otherwise count always return 1
             $q->setParameter('userId', $userId);
         }
