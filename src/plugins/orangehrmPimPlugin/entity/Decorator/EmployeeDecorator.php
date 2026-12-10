@@ -144,7 +144,7 @@ class EmployeeDecorator
         $locationId = $location instanceof Location ? $location->getId() : null;
 
         if (is_null($id)) {
-            // Remove location
+            // Remove the location
             $this->getEmployee()->setLocations([]);
         } elseif ($locationId !== $id) {
             // Changed location
