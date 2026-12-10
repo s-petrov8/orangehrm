@@ -114,7 +114,7 @@ class EmployeeSearchFilterParams extends FilterParams
         if (!is_null($includeEmployees) && !in_array($includeEmployees, array_values(self::INCLUDE_EMPLOYEES_MAP))) {
             throw new SearchParamException('Invalid parameter');
         }
-        $this->includeEmployees = $includeEmployees;
+        $this->includeEmployees = $includeEmployees ?? self::INCLUDE_EMPLOYEES_CURRENT_AND_PAST;
     }
 
     /**
