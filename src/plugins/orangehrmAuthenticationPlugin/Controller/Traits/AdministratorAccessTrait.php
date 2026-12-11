@@ -60,7 +60,7 @@ trait AdministratorAccessTrait
 
         $backUrl = $request->headers->get('referer');
 
-        // Some instances where null: if page is accessed via bookmark, user manually entered URL, etc.
+        // Null in some cases: the page was opened from a bookmark, the user typed the URL, etc.
         if (is_null($backUrl)) {
             return $this->forward(
                 AdministratorAccessController::class . '::handle',
