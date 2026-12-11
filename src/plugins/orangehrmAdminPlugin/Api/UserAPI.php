@@ -407,7 +407,7 @@ class UserAPI extends Endpoint implements CrudEndpoint
         $userId = $this->getRequestParams()->getInt(RequestParams::PARAM_TYPE_ATTRIBUTE, CommonParams::PARAMETER_ID);
         $changePassword = $this->getRequestParams()->getBoolean(
             RequestParams::PARAM_TYPE_BODY,
-            self::PARAMETER_CHANGE_PASSWORD
+            self::PARAMETER_STATUS
         );
 
         $user = $this->getUserService()->getSystemUser($userId);
