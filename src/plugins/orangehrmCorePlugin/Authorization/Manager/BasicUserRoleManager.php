@@ -563,7 +563,7 @@ class BasicUserRoleManager extends AbstractUserRoleManager
     {
         $roles = [$user->getUserRole()];
 
-        // Check for supervisor:
+        // Check for a supervisor:
         $empNumber = $user->getEmpNumber();
         if (!empty($empNumber)) {
             if ($user->getUserRole()->getName() != 'ESS') {
