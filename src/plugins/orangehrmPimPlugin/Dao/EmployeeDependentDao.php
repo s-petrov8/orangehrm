@@ -82,7 +82,7 @@ class EmployeeDependentDao extends BaseDao
      */
     public function saveEmployeeDependent(EmpDependent $dependent): EmpDependent
     {
-        // increment seqNo if not set explicitly
+        // increment seqNo unless it is set explicitly
         if ($dependent->getSeqNo() === '0') {
             $q = $this->createQueryBuilder(EmpDependent::class, 'd');
             $empNumber = $dependent->getEmployee()->getEmpNumber();
