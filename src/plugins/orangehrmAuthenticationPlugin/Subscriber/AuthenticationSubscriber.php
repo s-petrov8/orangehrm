@@ -130,7 +130,7 @@ class AuthenticationSubscriber extends AbstractEventSubscriber
             throw new UnauthorizedException($response, $message);
         }
 
-        // Fallback
+        // Fall back to a generic session expiry
         throw new SessionExpiredException();
     }
 
