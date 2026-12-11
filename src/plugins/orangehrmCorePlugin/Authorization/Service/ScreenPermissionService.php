@@ -88,7 +88,7 @@ class ScreenPermissionService
     {
         $screenPermissions = $this->getScreenPermissionDao()->getScreenPermissions($module, $actionUrl, $roles);
 
-        // if empty, give all permissions
+        // If empty, give all permissions
         if (count($screenPermissions) == 0) {
             // If screen not defined, give all permissions, if screen is defined,
             // but don't give any permissions.
