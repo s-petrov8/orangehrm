@@ -348,7 +348,7 @@ class EmployeeService
      */
     public function isUniqueEmail(string $email, ?string $currentEmail = null): bool
     {
-        // we need to skip the current email on checking, otherwise count always return 1 (if current work email is not null)
+        // skip the current email when checking, otherwise count always return 1 (if current work email is not null)
         // if the current email is set and input email equals current email, return true to skip validation
         if ($currentEmail !== null && $email === $currentEmail) {
             return true;
