@@ -91,7 +91,7 @@ class EmployeeAttachmentDao extends BaseDao
      */
     public function saveEmployeeAttachment(EmployeeAttachment $employeeAttachment): EmployeeAttachment
     {
-        // increment seqNo if not set explicitly
+        // increment seqNo unless it is set explicitly
         if ($employeeAttachment->getAttachId() === 0) {
             $q = $this->createQueryBuilder(EmployeeAttachment::class, 'a');
             $empNumber = $employeeAttachment->getEmployee()->getEmpNumber();
