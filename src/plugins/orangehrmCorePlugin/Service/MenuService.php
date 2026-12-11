@@ -312,7 +312,7 @@ class MenuService
         $menuItem = $this->normalizeMenuItem($detailedMenuItem, $baseUrl, $active);
         $leaf ?: $menuItem['children'] = [];
 
-        // if sub menu item exists
+        // if a sub menu item exists
         if (!empty($detailedMenuItem->getChildMenuItems())) {
             foreach ($detailedMenuItem->getChildMenuItems() as $subItem) {
                 $active = $this->isActiveTopMenuItem(
