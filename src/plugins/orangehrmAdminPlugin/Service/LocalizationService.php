@@ -440,7 +440,7 @@ class LocalizationService
             throw XliffFileProcessFailedException::emptyFile();
         }
 
-        // Enable this to check errors
+        // Enable this to check for errors
         $internal = libxml_use_internal_errors(true);
 
         $document = new \DOMDocument();
