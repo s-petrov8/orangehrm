@@ -246,7 +246,7 @@ class PIMLeftMenuService
             ]
         );
 
-        // If employee state not allowed, allow if can act on at least one state
+        // If the employee state is not allowed, allow when it can act on at least one state
         if (is_null($employeeState)) {
             $allowed = !empty($actionableStates);
         } else {
