@@ -32,7 +32,7 @@ class SaveEmailSubscriptionController extends AbstractVueController
      */
     public function preRender(Request $request): void
     {
-        // TODO: throw error if id not set
+        // TODO: throw an error if the id is not set
         if ($request->attributes->has('id')) {
             $component = new Component('email-subscription-edit');
             $component->addProp(new Prop('subscription-id', Prop::TYPE_NUMBER, $request->attributes->getInt('id')));
