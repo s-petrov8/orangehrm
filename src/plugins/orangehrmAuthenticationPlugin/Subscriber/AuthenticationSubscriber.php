@@ -119,7 +119,7 @@ class AuthenticationSubscriber extends AbstractEventSubscriber
             $message = 'Session expired';
             $response->setContent(
                 \OrangeHRM\Core\Api\V2\Response::formatError(
-                    ['error' => ['status' => Response::HTTP_UNAUTHORIZED, 'message' => $message]]
+                    ['error' => ['status' => (string)Response::HTTP_UNAUTHORIZED, 'message' => $message]]
                 )
             );
             $response->setStatusCode(Response::HTTP_UNAUTHORIZED);
