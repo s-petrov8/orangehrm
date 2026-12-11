@@ -28,7 +28,7 @@ class ForbiddenException extends Exception implements HttpExceptionInterface
     /**
      * @var int
      */
-    private int $statusCode = Response::HTTP_FORBIDDEN;
+    private int $statusCode = Response::HTTP_UNAUTHORIZED;
 
     /**
      * @var array
