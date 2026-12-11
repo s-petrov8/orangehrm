@@ -203,7 +203,7 @@ class UserService
             if ($this->checkPasswordHash($credentials->getPassword(), $hash)) {
                 return $user;
             } elseif ($this->checkForOldHash($credentials->getPassword(), $hash)) {
-                // password matches, but in old format. Need to update hash
+                // password matches, but in the old format, so update the hash
                 $user->getDecorator()->setNonHashedPassword($credentials->getPassword());
                 return $this->saveSystemUser($user);
             }
