@@ -82,7 +82,7 @@ class EmployeeDetailedModel implements Normalizable
                 'lastName',
                 'firstName',
                 'middleName',
-                'employeeId',
+                'empNumber',
                 ['getEmployeeTerminationRecord', 'getId'],
                 ['getJobTitle', 'getId'],
                 ['getJobTitle', 'getJobTitleName'],
