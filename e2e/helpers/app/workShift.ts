@@ -5,7 +5,7 @@ import type { ApiRequestFn } from '../../fixtures/api/api-types';
 import type { CreateWorkShiftRequest } from '../../fixtures/api/schemas/app/workShiftSchema';
 
 /**
- * Creates a work shift and assigns employees to it.
+ * Creates a work shift with its employees assigned.
  *
  * @param {ApiRequestFn} api - The API, signed in as an administrator.
  * @param {CreateWorkShiftRequest} workShift - The shift.
