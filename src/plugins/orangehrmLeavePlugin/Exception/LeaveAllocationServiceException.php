@@ -60,7 +60,7 @@ class LeaveAllocationServiceException extends Exception
      */
     public static function noWorkingDaysSelected(): self
     {
-        return new self('Failed to Submit: No Working Days Selected');
+        return new self('No Working Days Selected');
     }
 
     /**
