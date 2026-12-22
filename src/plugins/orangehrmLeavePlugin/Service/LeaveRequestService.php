@@ -87,8 +87,7 @@ class LeaveRequestService
             }
             $entitlementChanges = null;
 
-            $removeLinkedEntitlements = (($newState === Leave::LEAVE_STATUS_LEAVE_CANCELLED) ||
-                ($newState === Leave::LEAVE_STATUS_LEAVE_REJECTED));
+            $removeLinkedEntitlements = ($newState === Leave::LEAVE_STATUS_LEAVE_CANCELLED);
 
             $strategy = $this->getLeaveEntitlementService()->getLeaveEntitlementStrategy();
             if ($removeLinkedEntitlements) {
