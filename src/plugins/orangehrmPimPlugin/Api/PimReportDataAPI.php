@@ -80,7 +80,7 @@ class PimReportDataAPI extends ReportDataAPI
                     )
                 )
             );
-            // Not validation additional parameter, let it validate within getAll
+            // Additional parameters are not validated here, getAll validates them
             $this->paramRules->setStrict(false);
         }
         return $this->paramRules;
