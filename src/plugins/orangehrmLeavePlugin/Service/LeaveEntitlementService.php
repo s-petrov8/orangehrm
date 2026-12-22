@@ -159,7 +159,7 @@ class LeaveEntitlementService
                 $leaveTypeId
             );
 
-            // See if there is an added type entitlement
+            // Check for an entitlement of the added type
             foreach ($entitlementList as $existingEntitlement) {
                 if (LeaveEntitlement::ENTITLEMENT_TYPE_ADD == $existingEntitlement->getEntitlementType()->getId()) {
                     $leaveEntitlement = $existingEntitlement;
