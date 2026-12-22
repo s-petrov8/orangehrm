@@ -49,7 +49,7 @@ class EmployeeSupervisorModel implements Normalizable
         $this->setEntity($reportTo);
         $this->setFilters(
             [
-                ['getSubordinate', 'getEmpNumber'],
+                ['getSupervisor', 'getEmpNumber'],
                 ['getSupervisor', 'getFirstName'],
                 ['getSupervisor', 'getLastName'],
                 ['getSupervisor', 'getMiddleName'],
