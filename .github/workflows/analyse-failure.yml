@@ -1,7 +1,9 @@
 # Runs the failure analyser from s-petrov8/why-is-my-test-red, pinned to a release, on a
 # failed build of the suite.
 #
-# Secret ANTHROPIC_API_KEY: the key for the endpoint below.
+# Secrets, one per provider:
+#   CLAUDE_CODE_OAUTH_TOKEN  Claude subscription token, used when ANALYSER_BASE_URL is empty
+#   ANTHROPIC_API_KEY        key for the endpoint in ANALYSER_BASE_URL, used when that is set
 # Variables, all optional:
 #   ANALYSER_MODEL      model passed to --model, default sonnet
 #   ANALYSER_BASE_URL   Anthropic-compatible endpoint, default Anthropic's own
@@ -28,10 +30,11 @@ jobs:
         permissions:
             actions: read
             contents: read
-        uses: s-petrov8/why-is-my-test-red/.github/workflows/analyse.yml@v0.1.2
+        uses: s-petrov8/why-is-my-test-red/.github/workflows/analyse.yml@ac2dba28d7a70df52906dc19535b5c8a731cb461
         with:
             run_id: ${{ inputs.run_id || format('{0}', github.event.workflow_run.id) }}
             model: ${{ vars.ANALYSER_MODEL }}
             base_url: ${{ vars.ANALYSER_BASE_URL }}
         secrets:
-            api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+            api_key: ${{ vars.ANALYSER_BASE_URL != '' && secrets.ANTHROPIC_API_KEY || '' }}
+            oauth_token: ${{ vars.ANALYSER_BASE_URL == '' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
