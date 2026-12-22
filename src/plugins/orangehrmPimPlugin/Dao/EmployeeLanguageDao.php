@@ -193,7 +193,7 @@ class EmployeeLanguageDao extends BaseDao
         $q->addSelect('language.id');
         $q->addSelect('COUNT(language.name) as languageCount');
 
-        // For backwards compatibility
+        // Kept for backwards compatibility
         if ($employeeAllowedLanguageSearchFilterParams->getSortField() === 'l.name') {
             $employeeAllowedLanguageSearchFilterParams->setSortField('language.name');
         }
