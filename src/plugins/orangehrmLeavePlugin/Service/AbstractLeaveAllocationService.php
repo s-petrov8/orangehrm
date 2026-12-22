@@ -103,13 +103,13 @@ abstract class AbstractLeaveAllocationService
             return $this->overlapLeaves[$overlapLeavesArrayKey];
         }
 
+        $startDuration = null;
+        $endDuration = null;
+
         $startDayStartTime = null;
         $startDayEndTime = null;
         $endDayStartTime = null;
         $endDayEndTime = null;
-
-        $startDuration = null;
-        $endDuration = null;
 
         if ($leaveAssignmentData->isMultiDayLeave()) {
             $partialDayOption = $leaveAssignmentData->getMultiDayPartialOption();
