@@ -39,7 +39,7 @@ type TempEmployeeFields = {
     lastName: string;
 };
 
-/** What can differ from a plain ESS account. */
+/** The ways an account can differ from a plain ESS one. */
 export type TempUserOptions = {
     userRoleId?: UserRoleIds;
 };
