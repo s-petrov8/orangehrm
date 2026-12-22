@@ -186,7 +186,7 @@ function buildLeaveWeek(monday: Date): LeaveWeek {
         friday,
         saturday,
         sunday,
-        nextMonday: addDays(monday, DAYS_PER_WEEK),
+        nextMonday: addDays(monday, DAYS_PER_WEEK - 1),
     };
 }
 
