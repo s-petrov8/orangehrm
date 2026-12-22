@@ -244,7 +244,7 @@ class DetailedLeave
                 $this->getLeave()->getEmployee(),
                 $this->getLeave()->getLeaveType(),
                 $leaveStatus,
-                $this->getAuthUser()->getEmpNumber()
+                $this->getLeave()->getEmployee()->getEmpNumber()
             );
         }
         return $this->allowedWorkflows;
