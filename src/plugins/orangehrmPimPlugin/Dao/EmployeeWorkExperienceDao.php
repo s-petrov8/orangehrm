@@ -33,7 +33,7 @@ class EmployeeWorkExperienceDao extends BaseDao
      */
     public function saveEmployeeWorkExperience(EmpWorkExperience $employeeWorkExperience): EmpWorkExperience
     {
-        // increment seqNo if not set explicitly
+        // Increment seqNo when it is not set explicitly
         if ($employeeWorkExperience->getSeqNo() === 0) {
             $q = $this->createQueryBuilder(EmpWorkExperience::class, 'we');
             $empNumber = $employeeWorkExperience->getEmployee()->getEmpNumber();
