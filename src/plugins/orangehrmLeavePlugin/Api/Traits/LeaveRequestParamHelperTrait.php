@@ -203,7 +203,7 @@ trait LeaveRequestParamHelperTrait
                     // not required parameter for single day leave request
                     $singleDayNotRequired = $fromDate == $toDate && is_null($duration);
 
-                    // not required duration for multi day leave request with none (null) partial option
+                    // duration is not required for a multi day leave request with no (null) partial option
                     $multiDayNonePartialDayNotRequired = $fromDate < $toDate &&
                         (is_null($this->getPartialOptionParam()) ||
                             $this->getPartialOptionParam() == LeaveParameterObject::PARTIAL_OPTION_NONE);
