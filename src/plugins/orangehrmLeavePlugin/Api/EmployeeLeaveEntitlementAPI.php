@@ -216,7 +216,7 @@ class EmployeeLeaveEntitlementAPI extends Endpoint implements CrudEndpoint
         $entitlementSearchFilterParams->setLeaveTypeId($leaveTypeId);
         $entitlementSearchFilterParams->setFromDate($fromDate);
         $entitlementSearchFilterParams->setToDate($toDate);
-        // Since limit when fetching employee list
+        // Needed because the employee list is fetched with a limit
         $entitlementSearchFilterParams->setLimit(0);
 
         $entitlements = $this->getLeaveEntitlementService()
