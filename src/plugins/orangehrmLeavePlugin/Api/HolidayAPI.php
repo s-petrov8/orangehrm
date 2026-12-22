@@ -363,7 +363,6 @@ class HolidayAPI extends Endpoint implements CrudEndpoint
         $ids = $this->getHolidayService()->getHolidayDao()->getExistingHolidayIds(
             $this->getRequestParams()->getArray(RequestParams::PARAM_TYPE_BODY, CommonParams::PARAMETER_IDS)
         );
-        $this->throwRecordNotFoundExceptionIfEmptyIds($ids);
         $this->getHolidayService()->deleteHolidays($ids);
         return new EndpointResourceResult(ArrayModel::class, $ids);
     }
