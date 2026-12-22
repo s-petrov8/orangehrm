@@ -20,7 +20,7 @@ import type {
 } from '../../fixtures/api/schemas/app/leaveSchema';
 import { formatIsoDate, getLeavePeriod } from '../util/util';
 
-/** Page size used when scanning the configured leave types. */
+/** Page size for reading through the configured leave types. */
 const LEAVE_TYPE_LOOKUP_LIMIT = 50;
 
 /**
