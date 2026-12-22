@@ -386,7 +386,7 @@ class LocalizationService
                     continue;
                 }
 
-                // Sort the matches to allow placeholders to be in any order
+                // Sort the matches so that placeholders can be in any order
                 sort($capturedSource);
                 sort($capturedTarget);
             }
