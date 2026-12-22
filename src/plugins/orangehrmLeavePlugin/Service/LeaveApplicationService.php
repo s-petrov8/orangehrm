@@ -213,7 +213,7 @@ class LeaveApplicationService extends AbstractLeaveAllocationService
                     [Employee::class => $empNumber]
                 );
 
-            // get apply action
+            // Get the apply action
             foreach ($workFlowItems as $item) {
                 if ($item->getAction() == 'APPLY') {
                     $this->applyWorkflowItem = $item;
