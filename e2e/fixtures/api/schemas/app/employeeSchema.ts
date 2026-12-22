@@ -97,7 +97,7 @@ export const SupervisorResponseSchema = z.strictObject({
             firstName: z.string(),
             lastName: z.string(),
             middleName: z.string(),
-            terminationId: z.int().nullable(),
+            terminationId: z.int(),
         }),
         reportingMethod: z.strictObject({
             id: z.int(),
