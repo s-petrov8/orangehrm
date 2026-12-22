@@ -50,7 +50,7 @@ class WorkShiftModel implements Normalizable
                 'id',
                 'name',
                 'hoursPerDay',
-                ['getDecorator', 'getStartTime'],
+                'startTime',
                 ['getDecorator', 'getEndTime'],
             ]
         );
