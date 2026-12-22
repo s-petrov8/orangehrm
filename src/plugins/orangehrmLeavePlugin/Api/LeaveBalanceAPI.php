@@ -392,7 +392,7 @@ class LeaveBalanceAPI extends Endpoint implements ResourceEndpoint
         foreach ($leaveDays as $leave) {
             $leaveDate = $leave->getDate();
 
-            // Get next leave period if request spans leave periods.
+            // Get the next leave period if the request spans leave periods.
             if (!is_null($leaveByPeriods[$leavePeriodIndex]['period']) &&
                 $leaveDate > ($leaveByPeriods[$leavePeriodIndex]['period'])->getEndDate()) {
                 $currentLeavePeriod = $this->getLeavePeriod($empNumber, $leaveTypeId, $leaveDate);
