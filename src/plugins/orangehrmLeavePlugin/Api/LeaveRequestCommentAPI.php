@@ -199,8 +199,6 @@ class LeaveRequestCommentAPI extends Endpoint implements CollectionEndpoint
 
         $this->throwRecordNotFoundExceptionIfNotExist($leaveRequest, LeaveRequest::class);
 
-        $this->checkLeaveRequestAccessible($leaveRequest);
-
         $leaveRequestComment = new LeaveRequestComment();
         $leaveRequestComment->getDecorator()->setLeaveRequestById($leaveRequestId);
         $this->setLeaveRequestComment($leaveRequestComment);
