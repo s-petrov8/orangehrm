@@ -141,7 +141,7 @@ abstract class AbstractLeaveAllocationService
                 $startDayStartTime = $workScheduleStartEndTime->getStartTime();
                 $startDayEndTime = $midDay;
             } elseif ($startDuration->isTypeHalfDayAfternoon()) {
-                $startDayStartTime = $midDay;
+                $startDayStartTime = $workScheduleStartEndTime->getStartTime();
                 $startDayEndTime = $workScheduleStartEndTime->getEndTime();
             } elseif ($startDuration->isTypeSpecifyTime()) {
                 $startDayStartTime = $startDuration->getFromTime();
