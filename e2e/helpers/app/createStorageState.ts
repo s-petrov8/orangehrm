@@ -9,7 +9,7 @@ import { ApiEndpoints, Routes, StorageStatePaths } from '../../enums/app/app';
 const env = getEnv();
 
 /**
- * Matches the CSRF token in the login page markup.
+ * Finds the CSRF token in the login page markup.
  */
 const CSRF_TOKEN_PATTERN = /:token="&quot;(.+?)&quot;"/;
 
