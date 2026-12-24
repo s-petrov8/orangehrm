@@ -195,9 +195,6 @@ class UserDao extends BaseDao
             $q->andWhere($q->expr()->$method('u.userPassword'));
         }
 
-        $q->andWhere('u.deleted = :deleted');
-        $q->setParameter('deleted', false);
-
         return $this->getPaginator($q);
     }
 
