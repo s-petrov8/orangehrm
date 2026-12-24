@@ -51,7 +51,7 @@ class Subunit extends FilterField implements ValueXNormalizable, ValueXModifiabl
      */
     private function getSubunitIds(): array
     {
-        // explode comma seperated subunit chain when defining the PIM report
+        // explode comma separated subunit chain when defining the PIM report
         return explode(',', $this->getX());
     }
 
