@@ -74,7 +74,7 @@ class UserRoleManagerService
             );
         }
 
-        // Set System User object in manager
+        // Set the system user object in the manager
         $userId = $this->getAuthUser()->getUserId();
         if (is_null($userId)) {
             throw new ServiceException('No logged in user found.');
