@@ -1,4 +1,4 @@
-/** Values the Leave tests and fixtures share. */
+/** Values that the Leave tests and fixtures share. */
 
 /** Days of leave a test's employee holds unless the test says otherwise. */
 export const ENTITLED_DAYS = 5;
