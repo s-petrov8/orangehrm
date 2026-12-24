@@ -121,7 +121,7 @@ class LocationDao extends BaseDao
                 ->setParameter('countryCode', $locationSearchFilterParams->getCountryCode());
         }
 
-        // get predictable sorting
+        // keep the sorting predictable
         $q->addOrderBy('location.id');
 
         return $this->getPaginator($q);
