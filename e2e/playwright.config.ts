@@ -83,6 +83,9 @@ export default defineConfig({
     /* Test timeout */
     timeout: 60000,
 
+    /* Whole run timeout */
+    globalTimeout: 45000,
+
     /* Expect timeout */
     expect: {
         timeout: 10000,
