@@ -1,5 +1,5 @@
 # Runs the failure analyser from s-petrov8/why-is-my-test-red, pinned to a release, on a
-# failed build of the suite.
+# failed build of the suite, and publishes its report on GitHub Pages.
 #
 # Secrets, one per provider:
 #   CLAUDE_CODE_OAUTH_TOKEN  Claude subscription token, used when ANALYSER_BASE_URL is empty
@@ -30,7 +30,7 @@ jobs:
         permissions:
             actions: read
             contents: read
-        uses: s-petrov8/why-is-my-test-red/.github/workflows/analyse.yml@v0.3.0
+        uses: s-petrov8/why-is-my-test-red/.github/workflows/analyse.yml@v0.4.0
         with:
             run_id: ${{ inputs.run_id || format('{0}', github.event.workflow_run.id) }}
             model: ${{ vars.ANALYSER_MODEL }}
@@ -38,3 +38,12 @@ jobs:
         secrets:
             api_key: ${{ vars.ANALYSER_BASE_URL != '' && secrets.ANTHROPIC_API_KEY || '' }}
             oauth_token: ${{ vars.ANALYSER_BASE_URL == '' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
+
+    # Puts the reports on https://s-petrov8.github.io/orangehrm/, where anyone can read them.
+    publish:
+        needs: analyse
+        permissions:
+            actions: read
+            pages: write
+            id-token: write
+        uses: s-petrov8/why-is-my-test-red/.github/workflows/publish.yml@v0.4.0
