@@ -117,7 +117,7 @@ class LDAPSyncServiceFieldValidationTest extends KernelTestCase
         $this->assertEquals('Username length should not exceed 40 characters', $logs[7]['message']);
         $this->assertEquals('uid=Jasmine.Morgan,ou=hr,ou=users,dc=example,dc=org', $logs[7]['context'][0]);
 
-        $this->assertEquals('Employee Id length should not exceed 10 characters', $logs[8]['message']);
+        $this->assertEquals('Employee Id length should not exceed 15 characters', $logs[8]['message']);
         $this->assertEquals('uid=John.Smith,ou=hr,ou=users,dc=example,dc=org', $logs[8]['context'][0]);
 
         $this->assertEquals('Employee work email length should not exceed 50 characters', $logs[9]['message']);
@@ -287,7 +287,7 @@ class LDAPSyncServiceFieldValidationTest extends KernelTestCase
                 'sn' => ['Smith'],
                 'givenName' => ['John'],
                 'entryUUID' => [md5('uid=John.Smith')],
-                'employeeNumber' => [str_repeat('12345', 2) . '6']
+                'employeeNumber' => [str_repeat('12345', 3) . '6']
             ],
             [ // not exceed employee id max length
                 'dn' => 'uid=John.Smith_2,ou=hr,ou=users,dc=example,dc=org',
@@ -295,7 +295,7 @@ class LDAPSyncServiceFieldValidationTest extends KernelTestCase
                 'sn' => ['Smith'],
                 'givenName' => ['John'],
                 'entryUUID' => [md5('uid=John.Smith_2')],
-                'employeeNumber' => [str_repeat('12345', 2)]
+                'employeeNumber' => [str_repeat('12345', 3)]
             ],
             [ // exceed employee work email max length
                 'dn' => 'uid=Kevin.Mathews,ou=hr,ou=users,dc=example,dc=org',

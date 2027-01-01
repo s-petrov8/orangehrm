@@ -226,7 +226,7 @@ export default {
         lastName: [required, shouldNotExceedCharLength(30)],
         employeeId: [
           this.employeeIdUniqueValidation,
-          shouldNotExceedCharLength(10),
+          shouldNotExceedCharLength(15),
         ],
         empPicture: [
           maxFileSize(1024 * 1024),

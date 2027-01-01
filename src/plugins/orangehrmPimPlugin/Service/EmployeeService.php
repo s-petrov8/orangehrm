@@ -50,7 +50,7 @@ class EmployeeService
     public const FIRST_NAME_MAX_LENGTH = 30;
     public const MIDDLE_NAME_MAX_LENGTH = 30;
     public const LAST_NAME_MAX_LENGTH = 30;
-    public const EMPLOYEE_ID_MAX_LENGTH = 10;
+    public const EMPLOYEE_ID_MAX_LENGTH = 15;
     public const WORK_EMAIL_MAX_LENGTH = 50;
 
     /**

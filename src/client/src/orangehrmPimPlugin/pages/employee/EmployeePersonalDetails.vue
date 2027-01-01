@@ -271,7 +271,7 @@ export default {
         firstName: [required, shouldNotExceedCharLength(30)],
         middleName: [shouldNotExceedCharLength(30)],
         lastName: [required, shouldNotExceedCharLength(30)],
-        employeeId: [shouldNotExceedCharLength(10)],
+        employeeId: [shouldNotExceedCharLength(15)],
         otherId: [shouldNotExceedCharLength(30)],
         drivingLicenseNo: [shouldNotExceedCharLength(30)],
         ssnNumber: [shouldNotExceedCharLength(30)],

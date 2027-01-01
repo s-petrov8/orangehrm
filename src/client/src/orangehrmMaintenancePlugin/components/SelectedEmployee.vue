@@ -118,7 +118,7 @@ export default {
         firstName: [shouldNotExceedCharLength(30)],
         middleName: [shouldNotExceedCharLength(30)],
         lastName: [shouldNotExceedCharLength(30)],
-        employeeId: [shouldNotExceedCharLength(10)],
+        employeeId: [shouldNotExceedCharLength(15)],
       },
     };
   },
