@@ -190,7 +190,7 @@ class LeaveRequestService
         $includeRoles = [];
         $empNumber = $employee->getEmpNumber();
 
-        // If looking at own leave request, only consider ESS role
+        // Consider only the ESS role for own leave requests
         if ($empNumber == $loggedInEmpNumber && ($this->getUserRoleManager()->essRightsToOwnWorkflow()
                 || !$this->getUserRoleManager()->isEntityAccessible(Employee::class, $empNumber))) {
             $includeRoles = ['ESS'];
