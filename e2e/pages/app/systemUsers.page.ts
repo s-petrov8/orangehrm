@@ -4,7 +4,7 @@ import { Messages, Routes } from '../../enums/app/app';
 
 /**
  * Page Object for System Users (`Admin > User Management > Users`), the list of
- * accounts. Somebody without access gets the same URL with HTTP 403 and an alert.
+ * accounts. Without access, the same URL answers HTTP 403 and shows an alert.
  */
 export class SystemUsersPage {
     constructor(private readonly page: Page) {}
