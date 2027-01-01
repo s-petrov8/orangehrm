@@ -566,9 +566,9 @@ class EmployeeAPI extends Endpoint implements CrudEndpoint
             self::PARAMETER_EMPLOYEE_ID
         );
 
-        $employee->setFirstName($firstName);
-        $employee->setMiddleName($middleName);
-        $employee->setLastName($lastName);
+        $employee->setFirstName(trim($firstName));
+        $employee->setMiddleName(trim($middleName));
+        $employee->setLastName(trim($lastName));
         $employee->setEmployeeId($employeeId);
     }
 

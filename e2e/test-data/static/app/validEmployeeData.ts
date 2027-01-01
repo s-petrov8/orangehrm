@@ -1,8 +1,8 @@
 export const VALID_EMPLOYEE_DATA = [
     {
         description: 'complete data',
-        overrides: {},
-        expected: {},
+        overrides: { lastName: ' Garcia ' },
+        expected: { lastname: 'Garcia' },
     },
     {
         description: 'missing middle name',
