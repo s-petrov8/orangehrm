@@ -74,7 +74,7 @@ These win over the Constitution and the skills, because they change the evidence
 
 ## Skills Index
 
-Your harness loads skills from its native directory. Claude Code uses `.claude/skills/`, Codex, Cursor and Copilot use `.agents/skills/`. The failure analyser is not here: it runs in CI from `s-petrov8/why-is-my-test-red`, through `../.github/workflows/analyse-failure.yml`.
+Your harness loads skills from its native directory. Claude Code uses `.claude/skills/`, Codex, Cursor and Copilot use `.agents/skills/`. The failure analyser is not here: it runs in CI from `why-is-my-test-red/playwright`, through `../.github/workflows/analyse-failure.yml`.
 
 - `ai-native-workflow`: first on any non-trivial task.
 - `playwright-cli`: exploring the live app before any UI code.
