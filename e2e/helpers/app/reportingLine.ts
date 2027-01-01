@@ -2,8 +2,8 @@ import { APIRequestContext, expect } from '@playwright/test';
 import { ApiEndpoints, ReportingMethodIds } from '../../enums/app/app';
 
 /**
- * Puts one employee in another's reporting line, making the second their
- * approver.
+ * Puts one employee in another's reporting line, which makes the second the
+ * first one's approver.
  *
  * @param {APIRequestContext} context - An authenticated request context.
  * @param {object} reportingLine - Who reports to whom.
