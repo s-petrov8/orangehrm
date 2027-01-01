@@ -30,7 +30,7 @@ jobs:
         permissions:
             actions: read
             contents: read
-        uses: s-petrov8/why-is-my-test-red/.github/workflows/analyse.yml@f09224e13aa8c55e6d821c86d71fdce8a25eabc9
+        uses: s-petrov8/why-is-my-test-red/.github/workflows/analyse.yml@b690ccf90f09f4894e235a780efa7947432e3140
         with:
             run_id: ${{ inputs.run_id || format('{0}', github.event.workflow_run.id) }}
             model: ${{ vars.ANALYSER_MODEL }}
