@@ -295,7 +295,7 @@ class LeaveBalanceAPI extends Endpoint implements ResourceEndpoint
             $days = $leavePeriod['days'];
 
             if (is_null($leavePeriod['period'])) {
-                // Handle past leave period
+                // The leave period is in the past
                 $negativeBalance = true;
                 unset($leaveByPeriods[$leavePeriodIndex]['days']);
                 $leaveByPeriods[$leavePeriodIndex]['leaves'] = [];
