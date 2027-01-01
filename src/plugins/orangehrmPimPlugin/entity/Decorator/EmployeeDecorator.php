@@ -147,7 +147,7 @@ class EmployeeDecorator
             // Remove location
             $this->getEmployee()->setLocations([]);
         } elseif ($locationId !== $id) {
-            // Changed location
+            // Replace the location
             $this->getEmployee()->setLocations([]);
 
             $location = $this->getReference(Location::class, $id);
