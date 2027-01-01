@@ -223,7 +223,7 @@ export default {
 
   methods: {
     onSave() {
-      // check if workweek contains at least one working day
+      // The work week needs at least one working day
       const noWorkingDays = Object.values(this.workWeek).find(
         (dayType) => dayType.id !== 8,
       );
