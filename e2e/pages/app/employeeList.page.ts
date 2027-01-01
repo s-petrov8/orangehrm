@@ -63,7 +63,7 @@ export class EmployeeListPage {
     // ==================== Feedback Locators ====================
 
     get recordsFoundMessage(): Locator {
-        return this.page.getByText(/\(\d+\) Records? Found/);
+        return this.page.getByText(/\(\d+\) Records Found/);
     }
 
     get noRecordsFoundMessage(): Locator {
