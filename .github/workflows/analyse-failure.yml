@@ -1,4 +1,4 @@
-# Runs the failure analyser from s-petrov8/why-is-my-test-red, pinned to a release, on a
+# Runs the failure analyser from why-is-my-test-red/playwright, pinned to a release, on a
 # failed build of the suite, and publishes its report on GitHub Pages.
 #
 # Secrets, one per provider:
@@ -30,7 +30,7 @@ jobs:
         permissions:
             actions: read
             contents: read
-        uses: s-petrov8/why-is-my-test-red/.github/workflows/analyse.yml@v0.4.0
+        uses: why-is-my-test-red/playwright/.github/workflows/analyse.yml@v0.4.0
         with:
             run_id: ${{ inputs.run_id || format('{0}', github.event.workflow_run.id) }}
             model: ${{ vars.ANALYSER_MODEL }}
@@ -46,4 +46,4 @@ jobs:
             actions: read
             pages: write
             id-token: write
-        uses: s-petrov8/why-is-my-test-red/.github/workflows/publish.yml@v0.4.0
+        uses: why-is-my-test-red/playwright/.github/workflows/publish.yml@v0.4.0
