@@ -434,7 +434,18 @@ abstract class AbstractLeaveAllocationService
         }
 
         $leave->setLengthHours($durationInHours);
-        $leave->setLengthDays($durationInHours / $workScheduleDuration);
+        $leave->setLengthDays($this->roundLengthDays($durationInHours / $workScheduleDuration));
+    }
+
+    /**
+     * Rounds a leave length to two decimals, the precision the leave balance is shown with.
+     *
+     * @param float $lengthDays
+     * @return float
+     */
+    protected function roundLengthDays(float $lengthDays): float
+    {
+        return round($lengthDays, 1);
     }
 
     /**
