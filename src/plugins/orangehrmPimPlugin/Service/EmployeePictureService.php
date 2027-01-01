@@ -128,7 +128,7 @@ class EmployeePictureService
         $cacheKey = $this->generateEmpPictureETagCacheKey($empNumber);
         $cacheItem = $this->getCache()->getItem($cacheKey);
         if (!$cacheItem->isHit()) {
-            // if picture eTag is not cached need to create
+            // Create the picture eTag when it is not cached
             $empPicture = $this->getEmpPictureByEmpNumber($empNumber);
             // need to check if employee  has a picture
             if ($empPicture instanceof EmpPicture) {
