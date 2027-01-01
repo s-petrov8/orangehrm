@@ -79,7 +79,7 @@ export default {
       http
         .request({
           method: 'GET',
-          // Prevent triggering response interceptor on 404
+          // Keep the response interceptor from handling a 404
           validateStatus: (status) => {
             return (status >= 200 && status < 300) || status == 404;
           },
