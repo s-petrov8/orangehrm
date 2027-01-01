@@ -186,6 +186,14 @@
       :termination-id="termination.id"
       @close="closeTerminateModal"
     ></terminate-modal>
+    <confirmation-dialog
+      ref="activateDialog"
+      :title="$t('pim.activate_employment')"
+      :subtitle="$t('general.are_you_sure')"
+      :cancel-label="$t('general.no_cancel')"
+      :confirm-label="$t('general.confirm')"
+      confirm-button-type="secondary"
+    ></confirmation-dialog>
   </edit-employee-layout>
 </template>
 
@@ -195,6 +203,7 @@ import FileUploadInput from '@/core/components/inputs/FileUploadInput';
 import EditEmployeeLayout from '@/orangehrmPimPlugin/components/EditEmployeeLayout';
 import JobSpecDownload from '@/orangehrmPimPlugin/components/JobSpecDownload';
 import ProfileActionHeader from '@/orangehrmPimPlugin/components/ProfileActionHeader';
+import ConfirmationDialog from '@/core/components/dialogs/ConfirmationDialog';
 import TerminateModal from '@/orangehrmPimPlugin/components/TerminateModal';
 import {
   required,
@@ -233,6 +242,7 @@ export default {
     'file-upload-input': FileUploadInput,
     'profile-action-header': ProfileActionHeader,
     'terminate-modal': TerminateModal,
+    'confirmation-dialog': ConfirmationDialog,
   },
 
   props: {
@@ -424,21 +434,29 @@ export default {
 
     onClickTerminate() {
       if (this.termination?.id) {
-        this.isLoading = true;
-        this.http
-          .request({
-            method: 'DELETE',
-            url: `/api/v2/pim/employees/${this.empNumber}/terminations`,
-          })
-          .then(() => {
-            return this.$toast.updateSuccess();
-          })
-          .then(() => {
-            location.reload();
-          });
+        this.$refs.activateDialog.showDialog().then((confirmation) => {
+          if (confirmation === 'ok') {
+            this.activateEmployment();
+          }
+        });
       } else {
         this.openTerminateModal();
       }
+    },
+
+    activateEmployment() {
+      this.isLoading = true;
+      this.http
+        .request({
+          method: 'DELETE',
+          url: `/api/v2/pim/employees/${this.empNumber}/terminations`,
+        })
+        .then(() => {
+          return this.$toast.updateSuccess();
+        })
+        .then(() => {
+          location.reload();
+        });
     },
 
     openTerminateModal() {
