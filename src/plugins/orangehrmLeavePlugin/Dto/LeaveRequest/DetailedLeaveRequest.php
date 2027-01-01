@@ -329,7 +329,8 @@ class DetailedLeaveRequest
      */
     public function hasMultipleStatus(): bool
     {
-        return count($this->getLeaveBreakdown()) > 1;
+        $leaves = $this->getLeaves();
+        return $leaves[0]->getStatus() !== $leaves[count($leaves) - 1]->getStatus();
     }
 
     /**
