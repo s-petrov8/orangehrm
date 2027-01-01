@@ -39,6 +39,7 @@ class EmployeeSupervisorModelTest extends TestCase
                 "firstName" => 'Kayla',
                 "lastName" => "Abbey",
                 "middleName" => "",
+                "employeeId" => "0001",
                 "terminationId" => null,
             ],
             "reportingMethod" => [

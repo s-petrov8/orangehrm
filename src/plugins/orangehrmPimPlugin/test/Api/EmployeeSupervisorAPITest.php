@@ -117,7 +117,7 @@ class EmployeeSupervisorAPITest extends EndpointTestCase
         $result = $api->getOne();
         $this->assertEquals(
             [
-                'supervisor' => ['empNumber' => 1, 'firstName' => 'Andrea', 'lastName' => 'Smith', 'middleName' => '', 'terminationId' => null],
+                'supervisor' => ['empNumber' => 1, 'firstName' => 'Andrea', 'lastName' => 'Smith', 'middleName' => '', 'employeeId' => null, 'terminationId' => null],
                 'reportingMethod' => ['id' => 1, 'name' => 'Direct']
             ],
             $result->normalize()
@@ -269,6 +269,7 @@ class EmployeeSupervisorAPITest extends EndpointTestCase
                         'firstName' => 'Andrea',
                         'lastName' => 'Smith',
                         'middleName' => '',
+                        'employeeId' => null,
                         "terminationId" => null
                     ],
                     'reportingMethod' => ['id' => 1, 'name' => 'Direct']
@@ -279,6 +280,7 @@ class EmployeeSupervisorAPITest extends EndpointTestCase
                         'firstName' => 'Andrew',
                         'lastName' => 'Daniel',
                         'middleName' => '',
+                        'employeeId' => null,
                         "terminationId" => null
                     ],
                     'reportingMethod' => ['id' => 1, 'name' => 'Direct']
@@ -363,6 +365,7 @@ class EmployeeSupervisorAPITest extends EndpointTestCase
                     "firstName" => "Andrea",
                     "lastName" => "Smith",
                     "middleName" => "",
+                    "employeeId" => null,
                     "terminationId" => null
                 ],
                 "reportingMethod" => [
@@ -501,6 +504,7 @@ class EmployeeSupervisorAPITest extends EndpointTestCase
                     "firstName" => "Andrea",
                     "lastName" => "Smith",
                     "middleName" => "",
+                    "employeeId" => null,
                     "terminationId" => null
                 ],
                 "reportingMethod" => [
