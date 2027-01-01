@@ -264,14 +264,10 @@ export default function useLeaveValidators(http: APIService) {
               // response sends balance directly when no duration defined
               breakdown = data.balance;
               balance = data.balance?.balance;
-            } else if (data.breakdown && data.negative === false) {
-              // if duration is defined and the balance is not exceeded
+            } else if (data.breakdown) {
+              // if duration is defined
               breakdown = data.breakdown[0].balance;
               balance = data.breakdown[0].balance?.balance;
-            } else if (data.breakdown && data.negative === true) {
-              // if duration is defined and the balance is exceeded
-              breakdown = data.breakdown;
-              balance = -1;
             } else {
               breakdown = null;
               balance = 0;
